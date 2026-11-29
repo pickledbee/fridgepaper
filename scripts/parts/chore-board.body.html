@@ -1,0 +1,306 @@
+<style>
+.cb-wrap{max-width:1000px;margin:0 auto}
+.cb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:10px 0 6px}
+.cb-date{font:800 20px "Nunito",sans-serif;color:var(--muted)}
+.cb-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cb-small{font:800 15px "Nunito",sans-serif;background:#fff;border:2px solid var(--ink);color:var(--ink);border-radius:999px;padding:8px 16px;cursor:pointer}
+.cb-kids{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;margin:14px 0 26px}
+.kid{background:var(--paper);border-radius:18px;padding:18px;border-top:10px solid var(--k);box-shadow:0 2px 0 var(--line)}
+.kid-head{display:flex;align-items:center;gap:12px}
+.kid-av{width:52px;height:52px;border-radius:50%;background:var(--k);color:#fff;font:800 24px "Nunito",sans-serif;display:flex;align-items:center;justify-content:center;flex:none}
+.kid-name{font:800 26px "Fraunces",serif;margin:0;line-height:1.1}
+.kid-meta{display:flex;gap:14px;font-weight:800;font-size:15px;color:var(--muted)}
+.kid-meta b{color:var(--ink);font-size:18px}
+.chores{display:grid;gap:10px;margin:14px 0 10px}
+.chore{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:3px solid var(--line);border-radius:14px;padding:12px 14px;font:700 18px "Nunito",sans-serif;color:var(--ink);cursor:pointer;min-height:58px}
+.chore .box{width:30px;height:30px;border-radius:9px;border:3px solid var(--k);flex:none;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:800}
+.chore .pts{margin-left:auto;font-size:14px;color:var(--muted);font-weight:800;white-space:nowrap}
+.chore.done{background:color-mix(in srgb,var(--k) 14%,#fff);border-color:var(--k)}
+.chore.done .box{background:var(--k)}
+.chore.done .txt{text-decoration:line-through;color:var(--muted)}
+.week{display:flex;gap:6px;justify-content:space-between;margin-top:8px}
+.day{flex:1;text-align:center;font-size:12px;font-weight:800;color:var(--muted)}
+.day i{display:block;margin:3px auto 0;width:22px;height:22px;border-radius:50%;border:3px solid var(--k);background:#fff}
+.day.part i{background:linear-gradient(to top,var(--k) 50%,#fff 50%)}
+.day.full i{background:var(--k)}
+.day.today{color:var(--ink)}
+.alldone{display:none;margin-top:10px;background:var(--k);color:#fff;border-radius:12px;padding:10px 14px;font-weight:800;text-align:center}
+.kid.complete .alldone{display:block;animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+.rewards{background:var(--paper);border-radius:18px;padding:18px 20px;margin-bottom:26px}
+.rewards h2{margin:0 0 10px}
+.rw-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.rw{background:#fff;border-radius:14px;padding:12px 14px;border:3px solid var(--line)}
+.rw b{display:block;font-size:18px}
+.rw span{color:var(--muted);font-weight:800;font-size:14px}
+.rw-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rw-btns button{font:800 13px "Nunito",sans-serif;border:0;border-radius:999px;padding:6px 10px;color:#fff;background:var(--k);cursor:pointer}
+.rw-btns button[disabled]{opacity:.35;cursor:default}
+.panel{background:var(--paper);border-radius:18px;padding:20px;margin:16px 0 26px;border:3px dashed var(--line)}
+.panel h2{margin-top:0}
+.panel h3{margin:1em 0 .4em}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0}
+.row input,.row select{font:16px "Nunito",sans-serif;padding:9px 11px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+.row input.n{width:76px}
+.x{border:0;background:none;color:var(--red);font:800 15px "Nunito",sans-serif;cursor:pointer;padding:6px}
+.packs{display:flex;flex-wrap:wrap;gap:8px}
+.pack{font:800 14px "Nunito",sans-serif;background:#fff;border:2px solid var(--line);border-radius:999px;padding:7px 12px;cursor:pointer}
+.note{font-size:15px;color:var(--muted)}
+.confirm{margin-top:8px;font-size:14px;font-weight:800}
+.confirm input{width:90px;padding:6px 8px;border:2px solid var(--line);border-radius:8px;font:16px "Nunito",sans-serif}
+.err{color:var(--red);font-size:14px;font-weight:800}
+textarea.backup{width:100%;min-height:90px;font:13px monospace;border:2px solid var(--line);border-radius:10px;padding:8px}
+.empty{background:var(--paper);border-radius:18px;padding:26px;text-align:center}
+</style>
+
+<div class="cb-wrap">
+  <div class="no-print">
+    <p class="crumbs"><a href="/">Home</a> › <a href="index.html">Free Tools</a></p>
+    <h1>Family Chore Board</h1>
+    <p>Keep this page open on a tablet or phone in the kitchen. Kids tap a chore when it's done, earn points, keep their streak going, and trade points for rewards you choose. Everything is saved on this device, with no sign-up and no account.</p>
+  </div>
+
+  <div class="cb-top">
+    <div class="cb-date" id="cbDate"></div>
+    <div class="cb-actions"><button class="cb-small" id="cbSettingsBtn" type="button">Parent settings</button></div>
+  </div>
+
+  <div id="cbSettings" class="panel" hidden></div>
+  <div id="cbKids" class="cb-kids"></div>
+  <section class="rewards" id="cbRewards"></section>
+
+  <div class="no-print">
+    <div class="ad-slot no-print" aria-hidden="true"><!-- AD SLOT --></div>
+    <h2>How the chore board works</h2>
+    <ol>
+      <li>Open Parent settings and add each child. Pick a ready-made chore list for their age, or type your own.</li>
+      <li>Give each chore a point value. Quick jobs are worth 1 or 2 points, bigger jobs 3 to 5.</li>
+      <li>Add a few rewards with a point price, like 20 points for picking Friday's movie.</li>
+      <li>Kids tap a chore when it's done. Chores reset every morning, and points carry over.</li>
+      <li>A streak counts how many days in a row a child finished every chore. Don't break the streak!</li>
+    </ol>
+    <h2>Tips that keep it working</h2>
+    <ul>
+      <li>Start small. Three or four chores per child is plenty for the first week.</li>
+      <li>Let kids pick a reward or two. They work harder for prizes they chose.</li>
+      <li>Set a parent PIN so rewards can only be cashed in with your OK.</li>
+      <li>Not sure what your child can handle? See <a href="../blog/age-appropriate-chores-for-kids.html">chores by age</a>.</li>
+      <li>Want a paper chart too? <a href="chore-chart-maker.html">Make a printable chore chart</a> with the same chores.</li>
+    </ul>
+    <div class="ad-slot no-print" aria-hidden="true"><!-- AD SLOT --></div>
+    <h2>More free tools</h2>
+    <ul class="more"><li><a href="chore-chart-maker.html">Chore Chart Maker</a></li><li><a href="allowance-calculator.html">Allowance Calculator</a></li><li><a href="../fridge-sheet/index.html">This week's free Fridge Sheet</a></li><li><a href="../printables/chore-charts.html">Printable chore charts by age</a></li></ul>
+  </div>
+</div>
+
+<script>
+(function(){
+  var KEY="fp-chore-board-v1";
+  var COLORS=["#e98a3b","#4f7cc2","#5b9a68","#d9574a","#9B6BD3","#3a9a9a"];
+  var PACKS={
+    "Ages 2-4":[["Toys in the bin",1],["Clothes in the hamper",1],["Help feed the pet",1],["Plate to the sink",1]],
+    "Ages 5-8":[["Make my bed",1],["Brush teeth",1],["Set the table",2],["Tidy my room",2],["Feed the pet",2]],
+    "Ages 9-12":[["Make my bed",1],["Empty the dishwasher",3],["Take out the trash",2],["Vacuum one room",3],["Homework done",2]],
+    "Teens":[["Do my laundry",4],["Clean the bathroom",5],["Dishes after dinner",3],["Help cook dinner",4],["Yard work or snow",4]]
+  };
+  var DAYS=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  var state, settingsOpen=false, pendingReward=null;
+
+  function uid(){return Math.random().toString(36).slice(2,9);}
+  function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function ymd(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function today(){return ymd(new Date());}
+  function load(){
+    try{var s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.kids)return s;}catch(e){}
+    return {kids:[],rewards:[{id:uid(),name:"Pick Friday's movie",cost:20},{id:uid(),name:"30 extra minutes of screen time",cost:15},{id:uid(),name:"Stay up 15 minutes late",cost:25}],pin:""};
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function doneList(kid,day){return (kid.history&&kid.history[day])||[];}
+  function isComplete(kid,day){
+    var d=doneList(kid,day);
+    return kid.chores.length>0 && kid.chores.every(function(c){return d.indexOf(c.id)>=0;});
+  }
+  function streak(kid){
+    var d=new Date(), n=0;
+    if(!isComplete(kid,ymd(d))) d.setDate(d.getDate()-1);
+    while(isComplete(kid,ymd(d))){n++;d.setDate(d.getDate()-1);}
+    return n;
+  }
+  function weekDays(){
+    var d=new Date(), dow=(d.getDay()+6)%7, out=[];
+    d.setDate(d.getDate()-dow);
+    for(var i=0;i<7;i++){out.push(ymd(d));d.setDate(d.getDate()+1);}
+    return out;
+  }
+  function track(){try{if(window.gtag)gtag("event","tool_used",{tool:"chore-board"});}catch(e){}}
+
+  function renderKids(){
+    var t=today(), el=document.getElementById("cbKids");
+    document.getElementById("cbDate").textContent=new Date().toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+    if(!state.kids.length){
+      el.innerHTML='<div class="empty"><h2>Let\'s set up your chore board</h2><p>Add your kids and their chores. It takes about two minutes.</p><button class="btn" type="button" id="cbStart">Add my kids</button></div>';
+      document.getElementById("cbStart").onclick=function(){settingsOpen=true;render();};
+      return;
+    }
+    var wk=weekDays();
+    el.innerHTML=state.kids.map(function(k){
+      var d=doneList(k,t), s=streak(k);
+      var chores=k.chores.map(function(c){
+        var on=d.indexOf(c.id)>=0;
+        return '<button type="button" class="chore'+(on?' done':'')+'" data-k="'+k.id+'" data-c="'+c.id+'" aria-pressed="'+on+'"><span class="box">'+(on?'&#10003;':'')+'</span><span class="txt">'+esc(c.name)+'</span><span class="pts">+'+c.pts+'</span></button>';
+      }).join("");
+      var week=wk.map(function(day,i){
+        var n=doneList(k,day).filter(function(id){return k.chores.some(function(c){return c.id===id;});}).length;
+        var cls=n===0?"":(n>=k.chores.length&&k.chores.length?"full":"part");
+        return '<div class="day '+cls+(day===t?' today':'')+'">'+DAYS[i]+'<i></i></div>';
+      }).join("");
+      return '<div class="kid'+(isComplete(k,t)?' complete':'')+'" style="--k:'+k.color+'">'+
+        '<div class="kid-head"><div class="kid-av">'+esc(k.name.charAt(0).toUpperCase())+'</div><div><p class="kid-name">'+esc(k.name)+'</p>'+
+        '<div class="kid-meta"><span><b>'+k.points+'</b> points</span><span><b>'+s+'</b> day streak</span></div></div></div>'+
+        '<div class="chores">'+(chores||'<p class="note">No chores yet. Add some in Parent settings.</p>')+'</div>'+
+        '<div class="alldone">All done today! Streak: '+s+' day'+(s===1?'':'s')+'</div>'+
+        '<div class="week">'+week+'</div></div>';
+    }).join("");
+    el.querySelectorAll(".chore").forEach(function(b){b.onclick=function(){toggle(b.dataset.k,b.dataset.c);};});
+  }
+
+  function toggle(kid,chore){
+    var k=state.kids.find(function(x){return x.id===kid;}), c=k.chores.find(function(x){return x.id===chore;});
+    var t=today(); k.history=k.history||{}; var d=k.history[t]=k.history[t]||[];
+    var i=d.indexOf(chore);
+    if(i>=0){d.splice(i,1);k.points=Math.max(0,k.points-c.pts);}else{d.push(chore);k.points+=c.pts;track();}
+    var keep=weekDays()[0], cutoff=new Date(); cutoff.setDate(cutoff.getDate()-120);
+    Object.keys(k.history).forEach(function(day){if(day<ymd(cutoff)&&day<keep)delete k.history[day];});
+    save();render();
+  }
+
+  function renderRewards(){
+    var el=document.getElementById("cbRewards");
+    if(!state.kids.length){el.hidden=true;return;}
+    el.hidden=false;
+    var list=state.rewards.map(function(r){
+      var btns=state.kids.map(function(k){
+        return '<button type="button" style="--k:'+k.color+'" data-r="'+r.id+'" data-k="'+k.id+'"'+(k.points<r.cost?' disabled':'')+'>'+esc(k.name)+'</button>';
+      }).join("");
+      var conf="";
+      if(pendingReward&&pendingReward.r===r.id){
+        var kk=state.kids.find(function(x){return x.id===pendingReward.k;});
+        conf='<div class="confirm">'+(state.pin?'Parent PIN: <input id="cbPin" type="password" inputmode="numeric" maxlength="6"> ':'')+
+          '<button class="cb-small" type="button" id="cbYes">Give it to '+esc(kk.name)+'</button> <button class="x" type="button" id="cbNo">Cancel</button>'+
+          '<div class="err" id="cbPinErr"></div></div>';
+      }
+      return '<div class="rw"><b>'+esc(r.name)+'</b><span>'+r.cost+' points</span><div class="rw-btns">'+btns+'</div>'+conf+'</div>';
+    }).join("");
+    el.innerHTML='<h2>Rewards</h2>'+(list?'<div class="rw-list">'+list+'</div>':'<p class="note">No rewards yet. Add some in Parent settings.</p>')+
+      '<p class="note">Tap a name when that child has enough points to cash in.</p>';
+    el.querySelectorAll(".rw-btns button").forEach(function(b){b.onclick=function(){pendingReward={r:b.dataset.r,k:b.dataset.k};renderRewards();};});
+    var yes=document.getElementById("cbYes");
+    if(yes){
+      document.getElementById("cbNo").onclick=function(){pendingReward=null;renderRewards();};
+      var pin=document.getElementById("cbPin"); if(pin){pin.focus();pin.oninput=function(){document.getElementById("cbPinErr").textContent="";};}
+      yes.onclick=function(){
+        if(state.pin&&(!pin||pin.value!==state.pin)){document.getElementById("cbPinErr").textContent="That PIN doesn't match. Try again.";return;}
+        var r=state.rewards.find(function(x){return x.id===pendingReward.r;}), k=state.kids.find(function(x){return x.id===pendingReward.k;});
+        if(k.points>=r.cost)k.points-=r.cost;
+        pendingReward=null;save();render();
+      };
+    }
+  }
+
+  function renderSettings(){
+    var el=document.getElementById("cbSettings");
+    el.hidden=!settingsOpen;
+    document.getElementById("cbSettingsBtn").textContent=settingsOpen?"Close settings":"Parent settings";
+    if(!settingsOpen)return;
+    var kids=state.kids.map(function(k){
+      var chores=k.chores.map(function(c){
+        return '<div class="row"><input data-edit="cname" data-k="'+k.id+'" data-c="'+c.id+'" value="'+esc(c.name)+'" aria-label="Chore name">'+
+          '<input class="n" type="number" min="1" max="20" data-edit="cpts" data-k="'+k.id+'" data-c="'+c.id+'" value="'+c.pts+'" aria-label="Points"> pts'+
+          '<button class="x" type="button" data-del-chore="'+c.id+'" data-k="'+k.id+'">Remove</button></div>';
+      }).join("");
+      var packs=Object.keys(PACKS).map(function(p){return '<button class="pack" type="button" data-pack="'+p+'" data-k="'+k.id+'">+ '+p+' chores</button>';}).join("");
+      return '<div style="border-top:2px solid var(--line);padding-top:8px;margin-top:10px">'+
+        '<div class="row"><input data-edit="kname" data-k="'+k.id+'" value="'+esc(k.name)+'" aria-label="Child name">'+
+        '<select data-edit="kcolor" data-k="'+k.id+'" aria-label="Color">'+COLORS.map(function(c,i){return '<option value="'+c+'"'+(c===k.color?' selected':'')+'>'+["Orange","Blue","Green","Red","Purple","Teal"][i]+'</option>';}).join("")+'</select>'+
+        '<label class="note"><input type="number" class="n" min="0" data-edit="kpts" data-k="'+k.id+'" value="'+k.points+'"> points</label>'+
+        '<button class="x" type="button" data-del-kid="'+k.id+'">Remove child</button></div>'+chores+
+        '<div class="row"><input id="new-'+k.id+'" placeholder="Add a chore, like Feed the dog"><input class="n" id="newp-'+k.id+'" type="number" min="1" max="20" value="1" aria-label="Points"> pts <button class="cb-small" type="button" data-add-chore="'+k.id+'">Add</button></div>'+
+        '<div class="packs">'+packs+'</div></div>';
+    }).join("");
+    var rewards=state.rewards.map(function(r){
+      return '<div class="row"><input data-edit="rname" data-r="'+r.id+'" value="'+esc(r.name)+'" aria-label="Reward"><input class="n" type="number" min="1" data-edit="rcost" data-r="'+r.id+'" value="'+r.cost+'" aria-label="Cost"> points <button class="x" type="button" data-del-r="'+r.id+'">Remove</button></div>';
+    }).join("");
+    el.innerHTML='<h2>Parent settings</h2>'+
+      '<h3>Kids and chores</h3>'+kids+
+      '<div class="row" style="margin-top:12px"><input id="cbNewKid" placeholder="Child\'s name"><button class="btn" type="button" id="cbAddKid">Add child</button><span class="err" id="cbKidErr"></span></div>'+
+      '<h3>Rewards</h3>'+rewards+
+      '<div class="row"><input id="cbNewR" placeholder="New reward, like Pick dinner"><input class="n" id="cbNewRc" type="number" min="1" value="20"> points <button class="cb-small" type="button" id="cbAddR">Add reward</button></div>'+
+      '<h3>Parent PIN</h3><p class="note">Optional. When set, rewards can only be cashed in with this PIN.</p>'+
+      '<div class="row"><input id="cbPinSet" type="password" inputmode="numeric" maxlength="6" placeholder="4 digits" value="'+esc(state.pin)+'"><button class="cb-small" type="button" id="cbPinSave">Save PIN</button><span class="note" id="cbPinMsg"></span></div>'+
+      '<h3>Move to another device</h3><p class="note">The board is saved only on this device. To use it on a tablet too, copy this backup code, open this page on the tablet, paste it in and tap Load.</p>'+
+      '<textarea class="backup" id="cbBackup">'+esc(JSON.stringify(state))+'</textarea>'+
+      '<div class="row"><button class="cb-small" type="button" id="cbCopy">Copy code</button><button class="cb-small" type="button" id="cbLoad">Load pasted code</button><span class="note" id="cbBackupMsg"></span></div>';
+
+    el.querySelectorAll("[data-edit]").forEach(function(inp){
+      inp.onchange=function(){
+        var k=state.kids.find(function(x){return x.id===inp.dataset.k;}), f=inp.dataset.edit;
+        if(f==="kname"&&inp.value.trim())k.name=inp.value.trim();
+        if(f==="kcolor")k.color=inp.value;
+        if(f==="kpts")k.points=Math.max(0,parseInt(inp.value,10)||0);
+        if(f==="cname"||f==="cpts"){var c=k.chores.find(function(x){return x.id===inp.dataset.c;});if(f==="cname"&&inp.value.trim())c.name=inp.value.trim();if(f==="cpts")c.pts=Math.min(20,Math.max(1,parseInt(inp.value,10)||1));}
+        if(f==="rname"||f==="rcost"){var r=state.rewards.find(function(x){return x.id===inp.dataset.r;});if(f==="rname"&&inp.value.trim())r.name=inp.value.trim();if(f==="rcost")r.cost=Math.max(1,parseInt(inp.value,10)||1);}
+        save();renderKids();renderRewards();
+      };
+    });
+    el.querySelectorAll("[data-del-kid]").forEach(function(b){b.onclick=function(){
+      if(b.dataset.sure){state.kids=state.kids.filter(function(x){return x.id!==b.dataset.delKid;});save();render();}
+      else{b.dataset.sure="1";b.textContent="Tap again to remove";}
+    };});
+    el.querySelectorAll("[data-del-chore]").forEach(function(b){b.onclick=function(){var k=state.kids.find(function(x){return x.id===b.dataset.k;});k.chores=k.chores.filter(function(c){return c.id!==b.dataset.delChore;});save();render();};});
+    el.querySelectorAll("[data-del-r]").forEach(function(b){b.onclick=function(){state.rewards=state.rewards.filter(function(r){return r.id!==b.dataset.delR;});save();render();};});
+    el.querySelectorAll("[data-add-chore]").forEach(function(b){b.onclick=function(){
+      var id=b.dataset.addChore, n=document.getElementById("new-"+id), p=document.getElementById("newp-"+id);
+      if(!n.value.trim()){n.focus();n.placeholder="Type a chore first";return;}
+      state.kids.find(function(x){return x.id===id;}).chores.push({id:uid(),name:n.value.trim(),pts:Math.min(20,Math.max(1,parseInt(p.value,10)||1))});
+      save();render();var again=document.getElementById("new-"+id);if(again)again.focus();
+    };});
+    el.querySelectorAll("[data-pack]").forEach(function(b){b.onclick=function(){
+      var k=state.kids.find(function(x){return x.id===b.dataset.k;});
+      PACKS[b.dataset.pack].forEach(function(p){if(!k.chores.some(function(c){return c.name===p[0];}))k.chores.push({id:uid(),name:p[0],pts:p[1]});});
+      save();render();
+    };});
+    document.getElementById("cbAddKid").onclick=function(){
+      var n=document.getElementById("cbNewKid");
+      if(!n.value.trim()){document.getElementById("cbKidErr").textContent="Type a name first";n.focus();return;}
+      state.kids.push({id:uid(),name:n.value.trim(),color:COLORS[state.kids.length%COLORS.length],points:0,chores:[],history:{}});
+      save();render();
+    };
+    document.getElementById("cbNewKid").oninput=function(){document.getElementById("cbKidErr").textContent="";};
+    document.getElementById("cbAddR").onclick=function(){
+      var n=document.getElementById("cbNewR"),c=document.getElementById("cbNewRc");
+      if(!n.value.trim()){n.focus();n.placeholder="Type a reward first";return;}
+      state.rewards.push({id:uid(),name:n.value.trim(),cost:Math.max(1,parseInt(c.value,10)||1)});save();render();
+    };
+    document.getElementById("cbPinSave").onclick=function(){
+      var v=document.getElementById("cbPinSet").value.trim();
+      if(v&&!/^\d{4,6}$/.test(v)){document.getElementById("cbPinMsg").textContent="Use 4 to 6 numbers, or leave it empty for no PIN.";return;}
+      state.pin=v;save();document.getElementById("cbPinMsg").textContent=v?"PIN saved.":"PIN removed.";
+    };
+    document.getElementById("cbCopy").onclick=function(){
+      var t=document.getElementById("cbBackup");t.select();
+      try{navigator.clipboard.writeText(t.value);document.getElementById("cbBackupMsg").textContent="Copied.";}catch(e){document.execCommand("copy");}
+    };
+    document.getElementById("cbLoad").onclick=function(){
+      try{var s=JSON.parse(document.getElementById("cbBackup").value);if(!s||!Array.isArray(s.kids))throw 0;state=s;save();render();}
+      catch(e){document.getElementById("cbBackupMsg").textContent="That code didn't work. Copy the whole code and try again.";}
+    };
+  }
+
+  function render(){renderSettings();renderKids();renderRewards();}
+  document.getElementById("cbSettingsBtn").onclick=function(){settingsOpen=!settingsOpen;render();};
+  state=load(); render();
+  var last=today();
+  setInterval(function(){if(today()!==last){last=today();render();}},60000);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)render();});
+})();
+</script>

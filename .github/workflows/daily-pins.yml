@@ -23,17 +23,21 @@ jobs:
       - name: Rebuild feeds
         run: python3 scripts/build_feeds.py
 
+      - name: Publish this week's Fridge Sheet
+        run: python3 scripts/build_sheets.py
+
       - name: Commit if anything changed
         id: commit
         run: |
-          if git diff --quiet -- feeds; then
+          git add -N fridge-sheet 2>/dev/null || true
+          if git diff --quiet -- feeds fridge-sheet sitemap.xml; then
             echo "changed=false" >> "$GITHUB_OUTPUT"
-            echo "No new pins today."
+            echo "Nothing new today."
           else
             git config user.name "fridgepaper-bot"
             git config user.email "fridgepaper-bot@users.noreply.github.com"
-            git add feeds
-            git commit -m "Daily pin release $(TZ=America/Chicago date +%F)"
+            git add feeds fridge-sheet sitemap.xml
+            git commit -m "Daily release $(TZ=America/Chicago date +%F)"
             git push
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi

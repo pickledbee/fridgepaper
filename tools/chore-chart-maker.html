@@ -206,7 +206,7 @@
 <body>
 <header class="site-header no-print">
   <a class="logo" href="/"><span class="magnet"></span><span>Fridge<b>Paper</b></span></a>
-  <nav><a href="../printables/index.html">Printables</a><a href="../tools/index.html">Free Tools</a><a href="../blog/index.html">Blog</a><a href="../about.html">About</a></nav>
+  <nav><a href="../printables/index.html">Printables</a><a href="../fridge-sheet/index.html">Fridge Sheet</a><a href="../tools/index.html">Free Tools</a><a href="../blog/index.html">Blog</a><a href="../about.html">About</a></nav>
 </header>
 <main>
 
@@ -215,9 +215,11 @@
     <p class="crumbs"><a href="/">Home</a> › <a href="index.html">Free Tools</a></p>
     <h1>Free Chore Chart Maker: Make a Custom Printable Chore Chart</h1>
     <p class="byline">By <a href="/about.html">Bruce</a> · Updated November 26, 2026 · Free, no sign-up</p>
-    <p>Type your child's name and their chores, and this tool builds a printable chart for you. Make one for each kid in under a minute.</p>
+    <p>Type your child's name and their chores, and this tool builds a printable chart for you. Make one for each kid in under a minute. Every chart you print is saved on this device, so next week you can reprint it in one tap.</p>
   </div>
   
+<style>.saved-bar{background:var(--paper);border-radius:var(--radius);padding:14px 18px;margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px;align-items:center}.saved-bar b{margin-right:4px}.saved-bar button{font:800 14px "Nunito",sans-serif;border-radius:999px;padding:6px 14px;cursor:pointer;background:#fff;border:2px solid var(--line);color:var(--ink)}.saved-bar button.on{border-color:var(--accent);background:#fff4e8}.saved-bar .add{border-color:var(--ink)}.saved-bar .del{border:0;color:var(--red);background:none}</style>
+<div class="saved-bar no-print" id="cSavedBar"></div>
 <div class="tool no-print">
   <label>Child's name <input id="cName" value="Emma" maxlength="24"></label>
   <label>Treasure prize <input id="cReward" value="Pick the Friday movie" maxlength="44"></label>
@@ -327,6 +329,30 @@ window.addEventListener('afterprint',fit);})();
   render();
 })();
 </script>
+<script>
+(function(){
+  var KEY="fp-chore-charts", ids=["cName","cChores","cReward"], bar=document.getElementById("cSavedBar");
+  function get(){try{return JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){return {};}}
+  function put(v){try{localStorage.setItem(KEY,JSON.stringify(v));}catch(e){}}
+  function cur(){var v={};ids.forEach(function(i){v[i]=document.getElementById(i).value;});return v;}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function saveCurrent(){var v=cur(),n=v.cName.trim();if(!n)return;var all=get();all[n]=v;put(all);}
+  function load(n){var v=get()[n];if(!v)return;ids.forEach(function(i){var el=document.getElementById(i);el.value=v[i];el.dispatchEvent(new Event("input",{bubbles:true}));});draw();}
+  function draw(){
+    var all=get(),names=Object.keys(all),now=document.getElementById("cName").value.trim();
+    bar.innerHTML="<b>Your kids' charts:</b>"+names.map(function(n){return '<button type="button" class="kid'+(n===now?' on':'')+'" data-n="'+esc(n)+'">'+esc(n)+'</button>';}).join("")+
+      '<button type="button" class="add" id="cNew">+ Another child</button>'+(names.length?'':'<span class="small">Each chart you print is saved here, so next week you can reprint it in one tap.</span>')+
+      (all[now]?'<button type="button" class="del" id="cDel">Remove '+esc(now)+'</button>':'');
+    bar.querySelectorAll(".kid").forEach(function(b){b.onclick=function(){saveCurrent();load(b.dataset.n);};});
+    document.getElementById("cNew").onclick=function(){saveCurrent();var n=document.getElementById("cName");n.value="";document.getElementById("cChores").value="Make my bed\nBrush my teeth\nTidy my toys";n.dispatchEvent(new Event("input",{bubbles:true}));document.getElementById("cChores").dispatchEvent(new Event("input",{bubbles:true}));n.focus();draw();};
+    var d=document.getElementById("cDel");if(d)d.onclick=function(){var all=get();delete all[now];put(all);draw();};
+  }
+  ["cPdf","cPrint"].forEach(function(i){var b=document.getElementById(i);if(b)b.addEventListener("click",function(){saveCurrent();draw();});});
+  document.getElementById("cName").addEventListener("change",function(){if(get()[this.value.trim()])draw();});
+  draw();
+})();
+</script>
+
   <div class="no-print">
     <div class="ad-slot no-print" aria-hidden="true"><!-- AD SLOT --></div>
     <nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#how-to-use">How to use it</a></li><li><a href="#why-custom">Why make a custom chore chart?</a></li><li><a href="#how-maker-works">How the chore chart maker works</a></li><li><a href="#ideas">Chore ideas to type in</a></li><li><a href="#more-than-one">Making charts for more than one kid</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></nav>

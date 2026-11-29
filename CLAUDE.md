@@ -19,3 +19,11 @@ Keep each pin's image file name unchanged after it is published. The file name i
 A pin for a new board name creates a new feed file, and that feed must be connected in Pinterest by hand.
 
 The p:domain_verify meta tag in index.html is the Pinterest website claim. Leave it in place.
+
+## Return-visit features
+
+Family Chore Board (tools/chore-board.html): a daily chore app saved in the browser (localStorage key fp-chore-board-v1). Its page is built by scripts/build_pages.py from scripts/parts/chore-board.body.html; edit the part file, then rebuild. scripts/page_shell.py holds the shared head, menu and footer for generated pages.
+
+The Fridge Sheet (fridge-sheet/): a free one-page family week planner, one per week. Weeks are written in scripts/fridge_sheets.json (monday, theme, color, notes for special days, question, joke, challenge, activity, helper). Each week goes live on the Saturday before its Monday, when the daily workflow runs scripts/build_sheets.py, which also adds it to sitemap.xml. Keep at least 4 future weeks queued. When asked to "make more pins", also check the Fridge Sheet queue, add more weeks if fewer than 4 are left, and double-check any holiday dates you add.
+
+Calculators remember their numbers and keep a saved history (assets/calc-history.js). The chore chart maker saves a chart for each child (localStorage key fp-chore-charts). Printable pages have a "Print these next" block made by scripts/add_print_next.py; rerun it after adding a printable, with the new page added to its lists.

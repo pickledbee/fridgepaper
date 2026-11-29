@@ -213,3 +213,6 @@ table.chores td{text-align:center;vertical-align:middle}
 .mail-or{font-weight:800;margin:1.4em 0 .5em}
 .mail-btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 @media (max-width:640px){.mail-addr{font-size:19px;word-break:normal}}
+
+/* keep menu items on one line */
+.site-header nav a{white-space:nowrap}
