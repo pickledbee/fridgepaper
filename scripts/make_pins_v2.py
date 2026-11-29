@@ -1,9 +1,10 @@
 """Render the second-style FridgePaper pins (1000 x 1500 PNG) with headless Chrome.
 
 Run from the repository root:  python3 scripts/make_pins_v2.py
-Two layouts:
+Pass a data file name first to use another set, e.g. pins_v3.json. Layouts:
   photo  the printable's on-fridge photo with a colored headline panel
   list   a numbered tip list for blog posts and calculators
+  closeup  a zoomed, tilted close-up of a printable under a big headline
 Writes pins/<name>-2.png and prints a pins.json entry for each.
 """
 import html
@@ -83,6 +84,24 @@ h1{{font-weight:700;font-size:{p.get('size',84)}px;line-height:1.03;margin-top:8
 </body></html>"""
 
 
+def closeup_html(p, color, tint):
+    img = f"file://{ROOT}/assets/img/{p['photo']}"
+    return f"""<html><head><style>{FONT_CSS}
+body{{background:{color};color:#fff}}
+.top{{padding:70px 60px 0;text-align:center}}
+.kick{{font-family:Hand;font-size:46px}}
+h1{{font-weight:700;font-size:{p.get('size',84)}px;line-height:1.03;margin-top:8px}}
+.win{{position:absolute;left:70px;right:70px;top:{p.get('top',440)}px;bottom:190px;border-radius:36px;border:12px solid #fff;
+ background:#fff url({img}) {p.get('focus','50% 18%')}/{p.get('zoom',175)}% no-repeat;transform:rotate(-1.5deg)}}
+.foot{{position:absolute;bottom:56px;left:0;width:1000px;text-align:center}}
+.btn{{display:inline-block;background:#f4c542;color:#2b2a33;font-weight:700;font-size:40px;padding:20px 48px;border-radius:999px}}
+</style></head><body>
+<div class="top"><div class="kick">{html.escape(p['kicker'])}</div><h1>{p['headline']}</h1></div>
+<div class="win"></div>
+<div class="foot"><span class="btn">{html.escape(p.get('button','Print it free'))} &middot; fridgepaper.co</span></div>
+</body></html>"""
+
+
 def render(page, out_png):
     with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False) as f:
         f.write(page)
@@ -98,14 +117,18 @@ def render(page, out_png):
 
 
 def main():
-    with open(os.path.join(ROOT, "scripts", "pins_v2.json"), encoding="utf-8") as f:
+    args = sys.argv[1:]
+    data = "pins_v2.json"
+    if args and args[0].endswith(".json"):
+        data, args = args[0], args[1:]
+    with open(os.path.join(ROOT, "scripts", data), encoding="utf-8") as f:
         pins = json.load(f)
-    only = set(sys.argv[1:])
+    only = set(args)
     for p in pins:
         if only and p["image"] not in only:
             continue
         color, tint = COLORS[p["board"]]
-        page = photo_html(p, color, tint) if p["style"] == "photo" else list_html(p, color, tint)
+        page = {"photo": photo_html, "list": list_html, "closeup": closeup_html}[p["style"]](p, color, tint)
         render(page, os.path.join(ROOT, "pins", p["image"]))
         print("made", p["image"])
 
