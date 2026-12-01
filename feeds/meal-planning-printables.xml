@@ -52,5 +52,14 @@
       <enclosure url="https://fridgepaper.co/pins/grocery-list-2.png" length="605048" type="image/png"/>
       <media:content url="https://fridgepaper.co/pins/grocery-list-2.png" medium="image" type="image/png"/>
     </item>
+    <item>
+      <title>Easy Family Meal Planning for Beginners: 5 Steps, 30 Minutes</title>
+      <link>https://fridgepaper.co/blog/family-meal-planning-30-minutes.html</link>
+      <guid isPermaLink="false">blog-family-meal-planning-30-minutes-2.png</guid>
+      <description>New to meal planning? Plan a week of family dinners in 30 minutes: check the calendar, use what's in the pantry, pick theme nights, plan leftovers, and write the list. Free printable weekly meal planner included.</description>
+      <pubDate>Tue, 01 Dec 2026 12:00:00 +0000</pubDate>
+      <enclosure url="https://fridgepaper.co/pins/blog-family-meal-planning-30-minutes-2.png" length="101692" type="image/png"/>
+      <media:content url="https://fridgepaper.co/pins/blog-family-meal-planning-30-minutes-2.png" medium="image" type="image/png"/>
+    </item>
   </channel>
 </rss>
