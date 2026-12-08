@@ -79,5 +79,14 @@
       <enclosure url="https://fridgepaper.co/pins/grocery-list-3.png" length="617791" type="image/png"/>
       <media:content url="https://fridgepaper.co/pins/grocery-list-3.png" medium="image" type="image/png"/>
     </item>
+    <item>
+      <title>How to Meal Plan for a Family in 30 Minutes a Week</title>
+      <link>https://fridgepaper.co/blog/family-meal-planning-30-minutes.html</link>
+      <guid isPermaLink="false">blog-family-meal-planning-30-minutes-3.png</guid>
+      <description>Spend 30 minutes on Sunday and skip the nightly dinner scramble. Check the calendar, use what you have, pick theme nights, plan leftovers, and write one grocery list. Simple steps plus a free meal planner.</description>
+      <pubDate>Tue, 08 Dec 2026 12:00:00 +0000</pubDate>
+      <enclosure url="https://fridgepaper.co/pins/blog-family-meal-planning-30-minutes-3.png" length="362924" type="image/png"/>
+      <media:content url="https://fridgepaper.co/pins/blog-family-meal-planning-30-minutes-3.png" medium="image" type="image/png"/>
+    </item>
   </channel>
 </rss>
