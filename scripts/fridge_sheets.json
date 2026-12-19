@@ -54,5 +54,19 @@
   "joke":["What did one plate say to the other plate?","Dinner's on me!"],
   "challenge":"Fill a kindness jar: add a note every time someone in the family does something kind.",
   "activity":["Make kindness rocks","Paint smooth rocks with bright colors and short happy messages. Leave them at a park or along a walking path for others to find."],
-  "helper":"Kids help cook one dinner this week, from washing veggies to stirring the pot."}
+  "helper":"Kids help cook one dinner this week, from washing veggies to stirring the pot."},
+ {"monday":"2027-01-25","theme":"Indoor adventure week","color":"#3E8EDE",
+  "notes":{},
+  "question":"If our living room could turn into any place in the world for one day, where would it be?",
+  "joke":["Why did the snowman call his dog Frost?","Because Frost bites!"],
+  "challenge":"Build the biggest blanket fort your family has ever made, and eat one meal inside it.",
+  "activity":["Indoor scavenger hunt","Write ten clues on scraps of paper, each one leading to the next hiding spot. The last clue leads to a small treat."],
+  "helper":"Kids sort the mail and recycling every day this week."},
+ {"monday":"2027-02-01","theme":"Reading week","color":"#9B6BD3",
+  "notes":{"2027-02-02":"Groundhog Day"},
+  "question":"If you could live inside any book for a day, which one would you pick?",
+  "joke":["Why did the book join the police?","It wanted to go undercover!"],
+  "challenge":"Everyone in the family reads for 20 minutes at the same time, every night this week.",
+  "activity":["Make your own bookmarks","Cut strips of card, decorate them with drawings and stickers, and add a ribbon or yarn tassel at the top."],
+  "helper":"Kids help pick and plan one dinner this week from a cookbook."}
 ]

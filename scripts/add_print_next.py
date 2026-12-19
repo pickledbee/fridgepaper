@@ -21,6 +21,8 @@ ITEMS = {
     "grocery-list": ("c-green", "Grocery List", "Sorted by store section, with a budget box."),
     "monthly-budget-planner": ("c-teal", "Monthly Budget Planner", "Plan, spend and compare on one page."),
     "weekly-cleaning-schedule": ("c-red", "Weekly Cleaning Schedule", "One room a day, 15 minutes at a time."),
+    "2027-calendar": ("c-red", "2027 Calendar", "Twelve colorful months with US holidays."),
+    "homeschool-weekly-planner": ("c-green", "Homeschool Weekly Planner", "Six subjects, five days, one page."),
 }
 
 NEXT = {
@@ -30,11 +32,13 @@ NEXT = {
     "summer-chore-chart": ["kids-chore-chart", "teen-chore-chart", "weekly-cleaning-schedule"],
     "winter-break-chore-chart": ["christmas-break-daily-schedule", "new-year-family-goals", "kids-chore-chart"],
     "christmas-break-daily-schedule": ["winter-break-chore-chart", "new-year-family-goals", "weekly-meal-planner"],
-    "new-year-family-goals": ["monthly-budget-planner", "weekly-cleaning-schedule", "kids-chore-chart"],
+    "new-year-family-goals": ["2027-calendar", "monthly-budget-planner", "kids-chore-chart"],
     "weekly-meal-planner": ["grocery-list", "monthly-budget-planner", "weekly-cleaning-schedule"],
     "grocery-list": ["weekly-meal-planner", "monthly-budget-planner", "weekly-cleaning-schedule"],
     "monthly-budget-planner": ["grocery-list", "weekly-meal-planner", "new-year-family-goals"],
     "weekly-cleaning-schedule": ["kids-chore-chart", "weekly-meal-planner", "teen-chore-chart"],
+    "2027-calendar": ["new-year-family-goals", "monthly-budget-planner", "weekly-meal-planner"],
+    "homeschool-weekly-planner": ["kids-chore-chart", "2027-calendar", "christmas-break-daily-schedule"],
 }
 
 CHORE_PAGES = {"kids-chore-chart", "toddler-chore-chart", "teen-chore-chart", "summer-chore-chart", "winter-break-chore-chart"}
